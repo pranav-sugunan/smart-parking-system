@@ -1,0 +1,8 @@
+*.class
+/backend/out/
+*.war
+.classpath
+.project
+.settings/
+.DS_Store
+backend/resources/db.properties

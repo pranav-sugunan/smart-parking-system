@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Parking — User Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        /* ---- Phase 3 additions ---- */
+        .vehicles-section { margin-top: 2rem; }
+
+        .vehicles-section h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .vehicle-card {
+            background: var(--color-card);
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .vehicle-info strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--color-text);
+        }
+
+        .vehicle-info span {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+        }
+
+        .vehicle-type-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            color: white;
+        }
+
+        .type-bike  { background: #0891b2; }
+        .type-car   { background: #16a34a; }
+        .type-truck { background: #d97706; }
+
+        .vehicle-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+        .btn-park {
+            padding: 0.45rem 1.1rem;
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-park:hover { background: var(--color-accent-hover); }
+
+        .btn-end-park {
+            padding: 0.45rem 1.1rem;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-end-park:hover { background: #b91c1c; }
+
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 6px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1.25rem;
+            color: #1d4ed8;
+            font-size: 0.875rem;
+        }
+
+        .no-vehicles {
+            text-align: center;
+            color: var(--color-muted);
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* ---- Phase 4 additions ---- */
+        .btn-exit {
+            padding: 0.45rem 1.1rem;
+            background: #7c3aed;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-exit:hover { background: #6d28d9; }
+
+        .bill-card {
+            background: var(--color-card);
+            border: 2px solid #7c3aed;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .bill-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-bottom: 1rem;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.9rem;
+        }
+
+        .bill-row:last-child { border-bottom: none; }
+        .bill-row .label { color: var(--color-muted); }
+        .bill-row .value { font-weight: 600; color: var(--color-text); }
+
+        .bill-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0 0;
+            margin-top: 0.5rem;
+            border-top: 2px solid #7c3aed;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7c3aed;
+        }
+
+        /* ---- Vehicle management additions ---- */
+        .status-badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .status-parked {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .status-not-parked {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+        .parked-info {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+            margin-top: 0.2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h3 { margin-bottom: 0; }
+
+        .btn-add {
+            padding: 0.5rem 1.2rem;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-add:hover { background: #15803d; }
+
+        .btn-edit {
+            padding: 0.4rem 0.9rem;
+            background: #f59e0b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-edit:hover { background: #d97706; }
+
+        .btn-delete {
+            padding: 0.4rem 0.9rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-delete:hover { background: #dc2626; }
+
+        /* ---- Modal ---- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--color-card);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            padding: 2rem;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .modal-box h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .modal-box label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.3rem;
+            margin-top: 0.75rem;
+        }
+
+        .modal-box input, .modal-box select {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1.5px solid var(--color-border);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .modal-box input:focus, .modal-box select:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            justify-content: flex-end;
+        }
+
+        .btn-modal-cancel {
+            padding: 0.5rem 1.2rem;
+            background: var(--color-border);
+            color: var(--color-text);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-modal-submit {
+            padding: 0.5rem 1.2rem;
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-modal-submit:hover { background: var(--color-accent-hover); }
+    </style>
+</head>
+<body class="dashboard-body">
+    <div class="dashboard-container">
+
+        <header class="dashboard-header">
+            <h1>&#x1F17F; Smart Parking System</h1>
+            <a href="/login" class="btn-logout">Logout</a>
+        </header>
+
+        <!-- Success / Info banner -->
+        <div id="info-box" class="info-box" style="display:none;" role="status">
+            <span id="info-text"></span>
+        </div>
+
+        <!-- Error banner -->
+        <div id="error-box" class="error-box" style="display:none;" role="alert">
+            <span id="error-text"></span>
+        </div>
+
+        <!-- Welcome card -->
+        <div class="welcome-card" style="text-align:left; padding: 1.5rem 2rem;">
+            <h2 style="margin-bottom:0.3rem;">Welcome back!</h2>
+            <p style="margin:0;">Manage your vehicles and parking sessions below.</p>
+            <span class="badge" style="margin-top:0.75rem;">USER</span>
+        </div>
+
+        <!-- Vehicles & Parking Section -->
+        <section class="vehicles-section">
+            <div class="section-header">
+                <h3>Your Registered Vehicles</h3>
+                <button class="btn-add" onclick="openAddModal()">&#x2795; Add Vehicle</button>
+            </div>
+
+            <div id="vehicle-list">
+                <p class="no-vehicles">Loading vehicles...</p>
+            </div>
+        </section>
+
+        <!-- Add / Edit Vehicle Modal -->
+        <div id="vehicle-modal" class="modal-overlay">
+            <div class="modal-box">
+                <h3 id="modal-title">Add Vehicle</h3>
+                <form id="vehicle-form" action="/vehicles" method="POST">
+                    <input type="hidden" name="action" id="modal-action" value="add" />
+                    <input type="hidden" name="vehicleId" id="modal-vehicleId" value="" />
+                    <input type="hidden" name="userId" value="1" />
+
+                    <label for="modal-vehicleName">Vehicle Name</label>
+                    <input type="text" id="modal-vehicleName" name="vehicleName" required placeholder="e.g. Honda Activa" />
+
+                    <label for="modal-licensePlate">License Plate</label>
+                    <input type="text" id="modal-licensePlate" name="licensePlate" required placeholder="e.g. KA-01-AB-1234" />
+
+                    <label for="modal-vehicleType">Vehicle Type</label>
+                    <select id="modal-vehicleType" name="vehicleType" required>
+                        <option value="BIKE">Bike</option>
+                        <option value="CAR">Car</option>
+                        <option value="TRUCK">Truck</option>
+                    </select>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn-modal-submit" id="modal-submit-btn">Add Vehicle</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Delete confirmation modal -->
+        <div id="delete-modal" class="modal-overlay">
+            <div class="modal-box">
+                <h3>Delete Vehicle</h3>
+                <p>Are you sure you want to delete <strong id="delete-vehicle-name"></strong>?</p>
+                <form id="delete-form" action="/vehicles" method="POST">
+                    <input type="hidden" name="action" value="delete" />
+                    <input type="hidden" name="vehicleId" id="delete-vehicleId" value="" />
+                    <input type="hidden" name="userId" value="1" />
+                    <div class="modal-actions">
+                        <button type="button" class="btn-modal-cancel" onclick="closeDeleteModal()">Cancel</button>
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Billing Receipt (shown after exit) -->
+        <div id="bill-card" class="bill-card" style="display:none;">
+            <h3>&#x1F9FE; Parking Receipt</h3>
+            <div class="bill-row">
+                <span class="label">Payment ID</span>
+                <span class="value" id="bill-paymentId">—</span>
+            </div>
+            <div class="bill-row">
+                <span class="label">Session ID</span>
+                <span class="value" id="bill-sessionId">—</span>
+            </div>
+            <div class="bill-row">
+                <span class="label">Duration</span>
+                <span class="value" id="bill-duration">—</span>
+            </div>
+            <div class="bill-total">
+                <span>Total Amount</span>
+                <span id="bill-amount">—</span>
+            </div>
+            <p style="margin-top:0.75rem; font-size:0.8rem; color:var(--color-muted);">
+                Slot has been freed. Thank you for parking!
+            </p>
+        </div>
+
+    </div>
+
+    <script>
+        var USER_ID = 1;
+
+        // ---- Banner handling ----
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+
+            var info = params.get('info');
+            if (info) {
+                document.getElementById('info-text').textContent = info;
+                document.getElementById('info-box').style.display = 'block';
+            }
+
+            var error = params.get('error');
+            if (error) {
+                document.getElementById('error-text').textContent = error;
+                document.getElementById('error-box').style.display = 'block';
+            }
+
+            // Phase 4: parse billing receipt from ?bill= parameter
+            var bill = params.get('bill');
+            if (bill) {
+                var parts = {};
+                bill.split(',').forEach(function (kv) {
+                    var pair = kv.split('=');
+                    if (pair.length === 2) parts[pair[0]] = pair[1];
+                });
+                if (parts.paymentId) {
+                    document.getElementById('bill-paymentId').textContent = '#' + parts.paymentId;
+                    document.getElementById('bill-sessionId').textContent = '#' + parts.sessionId;
+                    document.getElementById('bill-duration').textContent  = parts.duration + ' minute(s)';
+                    document.getElementById('bill-amount').textContent    = '\u20B9 ' + parseFloat(parts.amount).toFixed(2);
+                    document.getElementById('bill-card').style.display    = 'block';
+                }
+            }
+
+            // Clean the URL so a page refresh doesn't re-show old messages
+            if (info || error || bill) {
+                window.history.replaceState({}, '', window.location.pathname);
+            }
+        })();
+
+        // ---- Vehicle list rendering ----
+        function loadVehicles() {
+            fetch('/vehicles?userId=' + USER_ID)
+                .then(function (res) { return res.json(); })
+                .then(function (vehicles) { renderVehicles(vehicles); })
+                .catch(function () {
+                    document.getElementById('vehicle-list').innerHTML =
+                        '<p class="no-vehicles">Failed to load vehicles.</p>';
+                });
+        }
+
+        function renderVehicles(vehicles) {
+            var container = document.getElementById('vehicle-list');
+            if (!vehicles || vehicles.length === 0) {
+                container.innerHTML = '<p class="no-vehicles">No vehicles registered yet. Click "Add Vehicle" to get started.</p>';
+                return;
+            }
+            var html = '';
+            vehicles.forEach(function (v) {
+                var typeLower = v.vehicleType.toLowerCase();
+                var isParked = v.parked === true;
+
+                // Status badge
+                var statusBadge = isParked
+                    ? '<span class="status-badge status-parked">PARKED</span>'
+                    : '<span class="status-badge status-not-parked">NOT PARKED</span>';
+
+                // Parked details line
+                var parkedInfo = '';
+                if (isParked) {
+                    var entryDate = new Date(v.entryTime);
+                    var elapsed = Math.floor((Date.now() - v.entryTime) / 60000);
+                    parkedInfo = '<div class="parked-info">Slot #' + v.slotId
+                        + ' &middot; Parked ' + elapsed + ' min ago'
+                        + ' &middot; Since ' + entryDate.toLocaleTimeString() + '</div>';
+                }
+
+                html += '<div class="vehicle-card">'
+                    + '<div class="vehicle-info">'
+                    + '<strong>' + escapeHtml(v.vehicleName) + ' &nbsp;'
+                    + '<span class="vehicle-type-badge type-' + typeLower + '">' + capitalize(typeLower) + '</span>'
+                    + ' ' + statusBadge
+                    + '</strong>'
+                    + '<span>' + escapeHtml(v.licensePlate) + '</span>'
+                    + parkedInfo
+                    + '</div>'
+                    + '<div class="vehicle-actions">';
+
+                if (!isParked) {
+                    // Not parked: show Park button only
+                    html += '<form action="/parking" method="POST" style="display:inline;">'
+                        + '<input type="hidden" name="action" value="start" />'
+                        + '<input type="hidden" name="vehicleId" value="' + v.vehicleId + '" />'
+                        + '<button type="submit" class="btn-park">&#x1F17F; Park</button>'
+                        + '</form>';
+                } else {
+                    // Parked: show End and Pay buttons
+                    html += '<form action="/parking" method="POST" style="display:inline;">'
+                        + '<input type="hidden" name="action" value="end" />'
+                        + '<input type="hidden" name="vehicleId" value="' + v.vehicleId + '" />'
+                        + '<button type="submit" class="btn-end-park">&#x23F9; End</button>'
+                        + '</form>'
+                        + '<form action="/exit" method="POST" style="display:inline;">'
+                        + '<input type="hidden" name="vehicleId" value="' + v.vehicleId + '" />'
+                        + '<button type="submit" class="btn-exit">&#x1F4B3; Pay</button>'
+                        + '</form>';
+                }
+
+                // Edit / Delete (always shown)
+                html += '<button class="btn-edit" onclick="openEditModal('
+                    + v.vehicleId + ',\'' + escapeJs(v.vehicleName) + '\',\''
+                    + escapeJs(v.licensePlate) + '\',\'' + v.vehicleType + '\')">&#x270F; Edit</button>'
+                    + '<button class="btn-delete" onclick="openDeleteModal('
+                    + v.vehicleId + ',\'' + escapeJs(v.vehicleName) + '\')">&#x1F5D1; Delete</button>'
+                    + '</div></div>';
+            });
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(str) {
+            var div = document.createElement('div');
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        function escapeJs(str) {
+            return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        }
+
+        function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+        // ---- Add / Edit Modal ----
+        function openAddModal() {
+            document.getElementById('modal-title').textContent = 'Add Vehicle';
+            document.getElementById('modal-action').value = 'add';
+            document.getElementById('modal-vehicleId').value = '';
+            document.getElementById('modal-vehicleName').value = '';
+            document.getElementById('modal-licensePlate').value = '';
+            document.getElementById('modal-vehicleType').value = 'CAR';
+            document.getElementById('modal-submit-btn').textContent = 'Add Vehicle';
+            document.getElementById('vehicle-modal').classList.add('active');
+        }
+
+        function openEditModal(id, name, plate, type) {
+            document.getElementById('modal-title').textContent = 'Edit Vehicle';
+            document.getElementById('modal-action').value = 'edit';
+            document.getElementById('modal-vehicleId').value = id;
+            document.getElementById('modal-vehicleName').value = name;
+            document.getElementById('modal-licensePlate').value = plate;
+            document.getElementById('modal-vehicleType').value = type;
+            document.getElementById('modal-submit-btn').textContent = 'Save Changes';
+            document.getElementById('vehicle-modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('vehicle-modal').classList.remove('active');
+        }
+
+        // ---- Delete Modal ----
+        function openDeleteModal(id, name) {
+            document.getElementById('delete-vehicle-name').textContent = name;
+            document.getElementById('delete-vehicleId').value = id;
+            document.getElementById('delete-modal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').classList.remove('active');
+        }
+
+        // Load vehicles on page load and auto-refresh every 5 seconds
+        loadVehicles();
+        setInterval(loadVehicles, 5000);
+    </script>
+</body>
+</html>

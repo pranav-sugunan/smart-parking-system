@@ -1,0 +1,230 @@
+/* =============================================================
+   Smart Parking System — Global Stylesheet
+   Applies to: login.html, user-dashboard.html, admin-dashboard.html
+   ============================================================= */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --color-primary:       #1a3c5e;
+    --color-accent:        #2563eb;
+    --color-accent-hover:  #1d4ed8;
+    --color-bg:            #f0f4f8;
+    --color-card:          #ffffff;
+    --color-text:          #1e293b;
+    --color-muted:         #64748b;
+    --color-border:        #e2e8f0;
+    --color-error:         #dc2626;
+    --color-error-bg:      #fef2f2;
+    --color-error-border:  #fca5a5;
+    --color-success-badge: #2563eb;
+    --color-admin-badge:   #1a3c5e;
+    --radius:              10px;
+    --shadow:              0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =============================================================
+   Login Page
+   ============================================================= */
+
+.container {
+    width: 100%;
+    max-width: 440px;
+    padding: 1rem;
+}
+
+.login-card {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2.5rem 2.25rem;
+}
+
+/* Branding */
+.logo {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo .icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0 auto 0.75rem;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.logo p {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin-top: 0.25rem;
+}
+
+/* Error Banner */
+.error-box {
+    background-color: var(--color-error-bg);
+    border: 1px solid var(--color-error-border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    color: var(--color-error);
+    font-size: 0.875rem;
+    line-height: 1.4;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: var(--color-text);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.btn-login {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+}
+
+.btn-login:hover  { background-color: var(--color-accent-hover); }
+.btn-login:active { transform: translateY(1px); }
+
+/* =============================================================
+   Dashboard Pages
+   ============================================================= */
+
+.dashboard-body {
+    display: block; /* override flex centering on body */
+    background-color: var(--color-bg);
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.dashboard-header {
+    background: var(--color-primary);
+    color: white;
+    padding: 1.25rem 1.75rem;
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.btn-logout {
+    padding: 0.45rem 1.1rem;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-logout:hover { background: rgba(255, 255, 255, 0.22); }
+
+.welcome-card {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2.5rem 2rem;
+    text-align: center;
+}
+
+.welcome-card h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+.welcome-card p {
+    color: var(--color-muted);
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-top: 1.25rem;
+    color: white;
+    background-color: var(--color-success-badge);
+}
+
+.badge.admin { background-color: var(--color-admin-badge); }

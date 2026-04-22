@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Parking System — Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+
+            <!-- Branding -->
+            <div class="logo">
+                <div class="icon">P</div>
+                <h1>Smart Parking</h1>
+                <p>Sign in to your account</p>
+            </div>
+
+            <!-- Error banner — shown when login fails (populated by JS below) -->
+            <div id="error-message" class="error-box" style="display: none;" role="alert">
+                <span id="error-text"></span>
+            </div>
+
+            <!--
+                Form action targets the LoginServlet.
+                Adjust the context path if the WAR is deployed under a sub-path
+                (e.g. action="/parking-system/login").
+            -->
+            <form id="loginForm" action="/login" method="POST" novalidate>
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    />
+                </div>
+
+                <button type="submit" class="btn-login">Sign In</button>
+            </form>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Show server-side error from URL query param ---
+        // The LoginServlet redirects here with ?error=<message> on failed login.
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var error  = params.get('error');
+            if (error) {
+                document.getElementById('error-text').textContent = error;
+                document.getElementById('error-message').style.display = 'block';
+            }
+        })();
+
+        // --- Client-side validation before submit ---
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            var username = document.getElementById('username').value.trim();
+            var password = document.getElementById('password').value.trim();
+
+            if (!username || !password) {
+                e.preventDefault();
+                document.getElementById('error-text').textContent =
+                    'Please enter both username and password.';
+                document.getElementById('error-message').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
